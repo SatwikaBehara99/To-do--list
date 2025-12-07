@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Smart Task Manager — Monthly Analytics</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="style.css" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🧠</span>
+      <h1>Smart Task Manager</h1>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn" data-view="home">Home (Day)</button>
+      <button class="nav-btn" data-view="monthly">Monthly Bar Chart</button>
+      <button class="nav-btn" data-view="analysis">Task Analysis</button>
+    </nav>
+
+    <div class="right-controls">
+      <select id="day-select" aria-label="Select day 1 to 31"></select>
+      <button id="theme-toggle" aria-pressed="false">🌙 Dark</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- HOME / DAY VIEW -->
+    <section id="view-home" class="view">
+      <div class="card">
+        <form id="add-form" class="add-form" onsubmit="return false;">
+          <label class="visually-hidden" for="task-text">Task</label>
+          <input id="task-text" placeholder="Task description (e.g. exercise 30m)" autocomplete="off"/>
+          <label class="visually-hidden" for="task-category">Category</label>
+          <select id="task-category" aria-label="Category">
+            <option value="exercise">🏃 Exercise</option>
+            <option value="dance">💃 Dance</option>
+            <option value="study">📚 Study</option>
+            <option value="sleep">😴 Sleep</option>
+            <option value="other">✨ Other</option>
+          </select>
+          <button id="add-task">Add Task</button>
+        </form>
+
+        <div class="day-report">
+          <h2>Day <span id="day-number">1</span> — Tasks</h2>
+          <ul id="tasks-list" class="tasks-list" aria-live="polite"></ul>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Day Completion Pie</h3>
+            <canvas id="dayPie" height="220"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <h3>Day Details</h3>
+            <div id="day-details" class="day-details"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTHLY BAR CHART -->
+    <section id="view-monthly" class="view hidden">
+      <div class="card">
+        <h2>31-day Completion %</h2>
+        <canvas id="monthBar" height="160"></canvas>
+        <div class="legend-small">Percent completed per day (Completed tasks / Total tasks ×100%)</div>
+      </div>
+    </section>
+
+    <!-- TASK ANALYSIS -->
+    <section id="view-analysis" class="view hidden">
+      <div class="card">
+        <h2>Task Analysis (Month)</h2>
+
+        <div class="analysis-row">
+          <div class="analysis-column">
+            <h3>By Category</h3>
+            <canvas id="categoryBar" height="160"></canvas>
+          </div>
+
+          <div class="analysis-column">
+            <h3>By Task Name (Top items)</h3>
+            <div id="task-table" class="task-table"></div>
+          </div>
+        </div>
+
+        <div class="analysis-footer">
+          <small>Click a task name to show per-day occurrences in console (or implement expand later).</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© Smart Task Manager — Local only (stored in browser)</div>
+    <div class="foot-right">Total days tracked: 31</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
